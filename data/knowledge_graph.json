@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {"id": "Blue_Light", "type": "Environment", "unit": "nm"},
+    {"id": "Phototropin", "type": "Protein_Receptor"},
+    {"id": "Stomata_Opening", "type": "Physiological_Response"},
+    {"id": "CO2_Intake", "type": "Biochemistry"},
+    {"id": "rbcL_Expression", "type": "Genomics"},
+    {"id": "Carbon_Fixation", "type": "Outcome"}
+  ],
+  "edges": [
+    {"source": "Blue_Light", "target": "Phototropin", "weight": 0.9, "relation": "activates"},
+    {"source": "Phototropin", "target": "Stomata_Opening", "weight": 0.8, "relation": "triggers"},
+    {"source": "Stomata_Opening", "target": "CO2_Intake", "weight": 1.0, "relation": "facilitates"},
+    {"source": "CO2_Intake", "target": "Carbon_Fixation", "weight": 0.7, "relation": "fuel_for"},
+    {"source": "rbcL_Expression", "target": "Carbon_Fixation", "weight": 0.9, "relation": "catalyzes"}
+  ]
+}
