@@ -24,8 +24,8 @@ class POICA_Engine:
         Simulates the flow of impact from an environmental input to a biological outcome.
         This is the 'Reasoning' step: traversing the graph to calculate impact.
         """
-        if not nx.has_path(self.graph, start_node, end_node):
-            return 0
+        if start_node not in self.graph or end_node not in self.graph or not nx.has_path(self.graph, start_node, end_node):
+            return 0, [f"No pathway from {start_node} to {end_node}"]
         
         # simple reasoning logic: Multiplicative impact along the path
         path = nx.shortest_path(self.graph, source=start_node, target=end_node)

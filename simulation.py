@@ -24,7 +24,7 @@ def run_experiment():
         if intensity > 80:
             outcome *= 0.5 # Penalty for stress
         
-        results.append({"Light_Intensity": intensity, "Growth_Outcome": outcome})
+        results.append({"Light_Intensity": intensity, "Growth_Outcome": outcome, "Trace": trace})
 
     # 4. Analyze Results
     df = pd.DataFrame(results)
@@ -33,6 +33,11 @@ def run_experiment():
     print("\n📊 Optimization Complete.")
     print(f"Optimal Blue Light Intensity: {best_condition['Light_Intensity']}%")
     print(f"Predicted Growth Factor: {best_condition['Growth_Outcome']:.2f}")
+
+    # Show how the engine reached that answer
+    print("\n🧠 Reasoning path at the optimal intensity:")
+    for step in best_condition['Trace']:
+        print("   " + step.strip())
 
     # 5. Visualize (Optional - if you have matplotlib)
     # df.plot(x='Light_Intensity', y='Growth_Outcome', title='POICA Growth Optimization Curve')
